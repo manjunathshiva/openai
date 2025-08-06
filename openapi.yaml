@@ -1,0 +1,64 @@
+openapi: 3.0.1
+info:
+  title: Short URL API
+  version: 1.0.0
+paths:
+  /api/shorten:
+    post:
+      summary: Create a short URL
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  type: string
+      responses:
+        '201':
+          description: Short URL created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shortId:
+                    type: string
+                  url:
+                    type: string
+  /{shortId}:
+    get:
+      summary: Redirect to original URL
+      parameters:
+        - in: path
+          name: shortId
+          required: true
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirects to the original URL
+  /api/metrics/{shortId}:
+    get:
+      summary: Get click count for a short URL
+      parameters:
+        - in: path
+          name: shortId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Click count
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shortId:
+                    type: string
+                  count:
+                    type: integer
+        '404':
+          description: Not found
